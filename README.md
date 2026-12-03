@@ -1,8 +1,10 @@
 # EasyBans
 
-Leichtgewichtiges Ban-Plugin mit Menü: Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalten.
+> Leichtgewichtiges Ban-Plugin mit Menü.
 
-Teil der **EasySystems**-Pluginreihe von Ivcx.
+![Paper](https://img.shields.io/badge/Paper-26.3-blue) ![Java](https://img.shields.io/badge/Java-25-orange)
+
+Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalten, alles über ein Inventar-Menü. Die Bans liegen in der nativen Paper-Banliste, es gibt keine eigene Datendatei.
 
 ## Features
 
@@ -11,32 +13,18 @@ Teil der **EasySystems**-Pluginreihe von Ivcx.
 - Dauer-Menü mit Vorgaben (1 Stunde bis 30 Tage) und freier Eingabe im Chat (z. B. `1d12h`, `30m`, `2w`)
 - Grund-Menü mit Vorgaben (Hacking, Beleidigung, Spam, Werbung, Griefing, Bugusing, Sonstiges) und freier Eingabe im Chat
 - Liste aller gebannten Spieler (`/ban`) mit Seitenwechsel; Klick auf einen Eintrag öffnet die Verwaltung
-- Kick-Nachricht für gebannte Spieler mit Grund, Aussteller und Ablaufzeit
+- Gebannte Spieler werden sofort gekickt; Kick- und Login-Nachricht zeigen Grund, Ban-Datum, Ablaufzeit und Restdauer (der Aussteller wird dem Spieler nicht angezeigt)
+- Andere Online-Spieler mit `easysystems.bans.use` werden über neue Bans informiert
 - Abgelaufene Bans werden jede Minute automatisch entfernt
-- Konfigurierbarer Chat-Präfix (MiniMessage)
-
-## Voraussetzungen
-
-- Paper 26.3
-- Java 25
-- Keine weiteren Plugins
-
-## Installation
-
-1. `EasyBans.jar` in den Ordner `plugins/` legen.
-2. Server neu starten.
-3. Bei Bedarf `plugins/EasyBans/config.yml` anpassen.
-
-Hinweis: Die Permissions wurden umbenannt. Alte `easyban.*`-Nodes heißen jetzt `easysystems.bans.*` und müssen in deiner Rechteverwaltung angepasst werden.
 
 ## Befehle
 
-| Befehl | Aliase | Beschreibung | Permission |
-|--------|--------|--------------|------------|
-| `/ban` | `/tban`, `/tempban` | Öffnet die Liste der gebannten Spieler | `easysystems.bans.use` |
-| `/ban <Spieler>` | `/tban`, `/tempban` | Öffnet das Ban-Menü für den Spieler (Bannen oder Entbannen) | `easysystems.bans.use` |
+| Befehl | Beschreibung | Permission |
+|--------|--------------|------------|
+| `/ban` (Aliase `/tban`, `/tempban`) | Öffnet die Liste der gebannten Spieler | `easysystems.bans.use` |
+| `/ban <Spieler>` | Öffnet das Ban-Menü für den Spieler (Bannen oder Entbannen) | `easysystems.bans.use` |
 
-## Permissions
+## Berechtigungen
 
 | Permission | Standard | Beschreibung |
 |------------|----------|--------------|
@@ -45,7 +33,7 @@ Hinweis: Die Permissions wurden umbenannt. Alte `easyban.*`-Nodes heißen jetzt 
 | `easysystems.bans.unban` | op | Zeigt im Ban-Menü den Button zum Entbannen |
 | `easysystems.bans.info` | op | Zeigt Ban-Details (Status, Grund, Aussteller, Ablaufzeit) in Liste und Ban-Menü |
 
-`easysystems.bans.unban` und `easysystems.bans.info` wirken nur zusammen mit `easysystems.bans.use`, da `/ban` ohne diese Permission nicht ausgeführt werden kann.
+`unban` und `info` wirken nur zusammen mit `easysystems.bans.use`, da `/ban` sonst nicht ausgeführt werden kann.
 
 ## Konfiguration
 
@@ -56,12 +44,30 @@ Hinweis: Die Permissions wurden umbenannt. Alte `easyban.*`-Nodes heißen jetzt 
 prefix: '<gold>EasyBans</gold> <dark_gray>┃</dark_gray> '
 ```
 
-- `prefix`: Wird jeder Chat-Nachricht des Plugins vorangestellt. Das Format ist [MiniMessage](https://docs.advntr.dev/minimessage/format.html). Fehlt der Key, gilt der Standardwert.
+| Key | Beschreibung |
+|-----|--------------|
+| `prefix` | Präfix vor jeder Chat-Nachricht des Plugins, Format: [MiniMessage](https://docs.advntr.dev/minimessage/format.html). Fehlt der Key, gilt der Standardwert. |
 
-## Bauen
+## Installation
+
+1. `EasyBans.jar` in den Ordner `plugins/` legen.
+2. Server neu starten.
+3. Bei Bedarf `plugins/EasyBans/config.yml` anpassen.
+
+Keine weiteren Plugins nötig.
+
+> Hinweis: Alte `easyban.*`-Permissions heißen jetzt `easysystems.bans.*` und müssen in der Rechteverwaltung angepasst werden.
+
+## Build
+
+Voraussetzung: JDK 25 und Maven.
 
 ```bash
-JAVA_HOME=/pfad/zu/jdk-25 mvn clean package
+JAVA_HOME=<JDK 25> mvn clean package
 ```
 
 Das Ergebnis liegt in `target/EasyBans.jar`.
+
+---
+
+Teil von **EasySystems** (Ivcx). Weitere Plugins: EasyDeathCount, EasyHelp, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks, EasyVanish.
