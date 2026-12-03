@@ -131,7 +131,7 @@ public class BanGui implements InventoryHolder, Listener {
             case DURATION -> "<dark_gray>Dauer wählen";
             case REASON -> "<dark_gray>Grund wählen";
         }, Placeholder.unparsed("t", String.valueOf(target)));
-        if (screen != Screen.LIST) inv = Bukkit.createInventory(this, screen == Screen.DURATION ? 36 : 27, title);
+        if (screen != Screen.LIST) inv = Bukkit.createInventory(this, screen == Screen.MAIN ? 27 : 36, title);
         switch (screen) {
             case LIST -> openList(viewer);
             case MAIN -> {
@@ -169,12 +169,12 @@ public class BanGui implements InventoryHolder, Listener {
             case DURATION -> {
                 for (int i = 0; i < DUR_NAMES.length; i++) inv.setItem(DUR_SLOTS[i], item(Material.CLOCK, "<yellow>" + DUR_NAMES[i], List.of()));
                 inv.setItem(31, item(Material.ARROW, "<yellow>Zurück", List.of()));
-                inv.setItem(32, item(Material.NAME_TAG, "<aqua>Eigene Zeit", List.of()));
+                inv.setItem(22, item(Material.NAME_TAG, "<aqua>Eigene Zeit", List.of()));
             }
             case REASON -> {
                 for (int i = 0; i < REASONS.length; i++) inv.setItem(10 + i, item(Material.PAPER, "<yellow>" + REASONS[i], List.of()));
-                inv.setItem(22, item(Material.ARROW, "<yellow>Zurück", List.of()));
-                inv.setItem(23, item(Material.WRITABLE_BOOK, "<aqua>Eigener Grund", List.of()));
+                inv.setItem(31, item(Material.ARROW, "<yellow>Zurück", List.of()));
+                inv.setItem(22, item(Material.WRITABLE_BOOK, "<aqua>Eigener Grund", List.of()));
             }
         }
         ItemStack pane = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
@@ -240,13 +240,13 @@ public class BanGui implements InventoryHolder, Listener {
                 int d = java.util.Arrays.binarySearch(DUR_SLOTS, slot);
                 if (d >= 0) { g.seconds = DUR_SECS[d]; g.screen = Screen.REASON; g.open(p); }
                 else if (slot == 31) { g.screen = Screen.MAIN; g.open(p); }
-                else if (slot == 32) g.ask(p, "<gray>Gib die Zeit im Chat ein <dark_gray>(</dark_gray><yellow>z.B. 1d12h, 30m, 2w</yellow><dark_gray>)</dark_gray>. <dark_gray>(</dark_gray><yellow>abbrechen</yellow><dark_gray>)</dark_gray>");
+                else if (slot == 22) g.ask(p, "<gray>Gib die Zeit im Chat ein <dark_gray>(</dark_gray><yellow>z.B. 1d12h, 30m, 2w</yellow><dark_gray>)</dark_gray>. <dark_gray>(</dark_gray><yellow>abbrechen</yellow><dark_gray>)</dark_gray>");
             }
             case REASON -> {
                 if (!use) return;
                 if (slot >= 10 && slot < 10 + REASONS.length) g.ban(p, REASONS[slot - 10]);
-                else if (slot == 22) { g.screen = g.permanent ? Screen.MAIN : Screen.DURATION; g.open(p); }
-                else if (slot == 23) g.ask(p, "<gray>Gib den Grund im Chat ein. <dark_gray>(</dark_gray><yellow>abbrechen</yellow><dark_gray>)</dark_gray>");
+                else if (slot == 31) { g.screen = g.permanent ? Screen.MAIN : Screen.DURATION; g.open(p); }
+                else if (slot == 22) g.ask(p, "<gray>Gib den Grund im Chat ein. <dark_gray>(</dark_gray><yellow>abbrechen</yellow><dark_gray>)</dark_gray>");
             }
         }
     }
