@@ -32,6 +32,12 @@ Non-standard layout: `pom.xml`, `plugin.yml`, `config.yml` live at the folder ro
 - Config keys: lowercase kebab-case; chat prefix from config `prefix`, applied through `Msg`.
 - Part of the EasySystems suite (siblings: EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyTweaks, EasyVanish) - keep structure, texts and design consistent across all of them.
 
+## Dokumentation aktuell halten
+
+Bei jeder Änderung an diesem Plugin (Befehle, Permissions, Config-Keys, Features, Abhängigkeiten, Beschreibung) im selben Commit auch anpassen:
+- die `README.md` dieses Plugins
+- die Übersichts-README im EasySystems-Repo (`../README.md`, GitHub: GGIvcx/EasySystems): Plugin-Tabelle, Konventionen, Build-Schleife, soweit betroffen. Das Übersichts-Repo wird separat committet und gepusht.
+
 ## Design language
 
 Identisch in allen EasySystems-Plugins – bei Änderungen überall anpassen.
