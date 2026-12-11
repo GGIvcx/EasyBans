@@ -21,11 +21,11 @@ public class BanCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player p)) {
-            Msg.send(sender, "<red>Dieser Befehl ist nur für Spieler.");
+            Msg.send(sender, "<red>This command is for players only.");
             return true;
         }
         if (!p.hasPermission("easysystems.bans.use")) {
-            Msg.err(p, "<red>Dafür hast du keine Berechtigung.");
+            Msg.err(p, "<red>You don't have permission to do that.");
             return true;
         }
         if (args.length == 0) {
@@ -33,11 +33,11 @@ public class BanCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length != 1) {
-            Msg.err(p, "<red>Verwendung: <yellow>/ban [Spieler]");
+            Msg.err(p, "<red>Usage: <yellow>/ban [player]");
             return true;
         }
         if (Bukkit.getOfflinePlayerIfCached(args[0]) == null && !banManager.isBanned(args[0])) {
-            Msg.err(p, "<red>Der Spieler <yellow><name></yellow> wurde nicht gefunden. Er muss schon einmal online gewesen sein.", Placeholder.unparsed("name", args[0]));
+            Msg.err(p, "<red>Player <yellow><name></yellow> was not found. They must have joined at least once.", Placeholder.unparsed("name", args[0]));
             return true;
         }
         new BanGui(banManager, args[0]).open(p);

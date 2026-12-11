@@ -3,30 +3,30 @@ version: '${project.version}'
 main: de.ivcx.easybans.TempBanPlugin
 api-version: '26.3'
 author: Ivcx
-description: Leichtgewichtiges Plugin für temporäre Bans.
+description: Lightweight plugin for temporary bans.
 prefix: EasyBans
 
 commands:
   ban:
-    description: Öffnet das Ban-Menü oder bannt einen Spieler.
-    usage: /<command> [Spieler]
+    description: Opens the ban menu or the list of banned players.
+    usage: /<command> [player]
     permission: easysystems.bans.use
     aliases: [tban, tempban]
 
 permissions:
   easysystems.bans.*:
-    description: Erlaubt alle EasyBans-Funktionen.
+    description: Allows all EasyBans features.
     default: op
     children:
       easysystems.bans.use: true
       easysystems.bans.unban: true
       easysystems.bans.info: true
   easysystems.bans.use:
-    description: Erlaubt das Bannen von Spielern.
+    description: Allows banning players.
     default: op
   easysystems.bans.unban:
-    description: Erlaubt das Entbannen von Spielern.
+    description: Allows unbanning players.
     default: op
   easysystems.bans.info:
-    description: Erlaubt das Anzeigen von Ban-Informationen.
+    description: Allows viewing ban information.
     default: op

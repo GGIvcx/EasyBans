@@ -9,9 +9,9 @@ Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalte
 ## Features
 
 - Bans über die native Paper-Banliste (Profil-Bans), dauerhaft oder mit Ablaufzeit
-- Ban-Menü (`/ban <Spieler>`): Kopf mit Status, Buttons zum permanenten oder temporären Bannen bzw. Entbannen
+- Ban-Menü (`/ban <player>`): Kopf mit Status, Buttons zum permanenten oder temporären Bannen bzw. Entbannen
 - Dauer-Menü mit Vorgaben (1 Stunde bis 30 Tage) und freier Eingabe im Chat (z. B. `1d12h`, `30m`, `2w`)
-- Grund-Menü mit Vorgaben (Hacking, Beleidigung, Spam, Werbung, Griefing, Bugusing, Sonstiges) und freier Eingabe im Chat
+- Grund-Menü mit Vorgaben (Hacking, Insult, Spam, Advertising, Griefing, Bug abuse, Other) und freier Eingabe im Chat
 - Liste aller gebannten Spieler (`/ban`) mit Seitenwechsel; Klick auf einen Eintrag öffnet die Verwaltung
 - Gebannte Spieler werden sofort gekickt; Kick- und Login-Nachricht zeigen Grund, Ban-Datum, Ablaufzeit und Restdauer (der Aussteller wird dem Spieler nicht angezeigt)
 - Andere Online-Spieler mit `easysystems.bans.use` werden über neue Bans informiert
@@ -22,7 +22,7 @@ Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalte
 | Befehl | Beschreibung | Permission |
 |--------|--------------|------------|
 | `/ban` (Aliase `/tban`, `/tempban`) | Öffnet die Liste der gebannten Spieler | `easysystems.bans.use` |
-| `/ban <Spieler>` | Öffnet das Ban-Menü für den Spieler (Bannen oder Entbannen) | `easysystems.bans.use` |
+| `/ban <player>` | Öffnet das Ban-Menü für den Spieler (Bannen oder Entbannen) | `easysystems.bans.use` |
 
 ## Berechtigungen
 
@@ -40,7 +40,6 @@ Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalte
 `plugins/EasyBans/config.yml`:
 
 ```yaml
-# Präfix für Chat-Rückmeldungen (MiniMessage-Format)
 prefix: '<gold>EasyBans</gold> <dark_gray>┃</dark_gray> '
 ```
 

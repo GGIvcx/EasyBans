@@ -8,15 +8,9 @@ public class TimeUtil {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss").withZone(ZoneId.systemDefault());
 
-    /**
-     * Formatiert eine Dauer in Sekunden zu einem lesbaren String
-     * 
-     * @param seconds Sekunden
-     * @return Formatierter String
-     */
     public static String formatDuration(long seconds) {
         if (seconds <= 0) {
-            return "0 Sekunden";
+            return "0 seconds";
         }
 
         long weeks = seconds / 604800;
@@ -36,17 +30,11 @@ public class TimeUtil {
         return result.toString().trim();
     }
 
-    /**
-     * Formatiert ein Datum
-     * 
-     * @param date Datum
-     * @return Formatierter String
-     */
     public static String formatDate(Date date) {
         return DATE_FORMAT.format(date.toInstant());
     }
 
-    /** Parst z.B. "1d12h30m" (nur ganze Treffer aus \d+[smhdw]); 0 = ungültig, zu groß oder Null. */
+    /** Parses e.g. "1d12h30m" (only full matches of \d+[smhdw]); 0 = invalid, too large or zero. */
     public static long parseTime(String in) {
         if (!java.util.regex.Pattern.matches("(\\d+[smhdw])+", in)) return 0;
         long total = 0;

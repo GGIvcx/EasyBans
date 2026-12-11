@@ -1,2 +1,2 @@
-# Präfix für Chat-Rückmeldungen (MiniMessage-Format)
+# Prefix for chat feedback (MiniMessage format)
 prefix: '<gold>EasyBans</gold> <dark_gray>┃</dark_gray> '
