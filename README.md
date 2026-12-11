@@ -1,41 +1,41 @@
 # EasyBans
 
-> Leichtgewichtiges Ban-Plugin mit Menü.
+> Lightweight ban plugin with a menu.
 
 ![Paper](https://img.shields.io/badge/Paper-26.3-blue) ![Java](https://img.shields.io/badge/Java-25-orange)
 
-Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalten, alles über ein Inventar-Menü. Die Bans liegen in der nativen Paper-Banliste, es gibt keine eigene Datendatei.
+Ban players permanently or temporarily, unban them and manage banned players, all through an inventory menu. The bans are stored in the native Paper ban list; there is no separate data file.
 
 ## Features
 
-- Bans über die native Paper-Banliste (Profil-Bans), dauerhaft oder mit Ablaufzeit
-- Ban-Menü (`/ban <player>`): Kopf mit Status, Buttons zum permanenten oder temporären Bannen bzw. Entbannen
-- Dauer-Menü mit Vorgaben (1 Stunde bis 30 Tage) und freier Eingabe im Chat (z. B. `1d12h`, `30m`, `2w`)
-- Grund-Menü mit Vorgaben (Hacking, Insult, Spam, Advertising, Griefing, Bug abuse, Other) und freier Eingabe im Chat
-- Liste aller gebannten Spieler (`/ban`) mit Seitenwechsel; Klick auf einen Eintrag öffnet die Verwaltung
-- Gebannte Spieler werden sofort gekickt; Kick- und Login-Nachricht zeigen Grund, Ban-Datum, Ablaufzeit und Restdauer (der Aussteller wird dem Spieler nicht angezeigt)
-- Andere Online-Spieler mit `easysystems.bans.use` werden über neue Bans informiert
-- Abgelaufene Bans werden jede Minute automatisch entfernt
+- Bans via the native Paper ban list (profile bans), permanent or with an expiry time
+- Ban menu (`/ban <player>`): head showing the status, buttons to permanently or temporarily ban or unban
+- Duration menu with presets (1 hour to 30 days) and free input in chat (e.g. `1d12h`, `30m`, `2w`)
+- Reason menu with presets (Hacking, Insult, Spam, Advertising, Griefing, Bug abuse, Other) and free input in chat
+- List of all banned players (`/ban`) with page switching; clicking an entry opens the management view
+- Banned players are kicked immediately; the kick and login message show the reason, ban date, expiry time and remaining duration (the issuer is not shown to the player)
+- Other online players with `easysystems.bans.use` are notified about new bans
+- Expired bans are removed automatically every minute
 
-## Befehle
+## Commands
 
-| Befehl | Beschreibung | Permission |
-|--------|--------------|------------|
-| `/ban` (Aliase `/tban`, `/tempban`) | Öffnet die Liste der gebannten Spieler | `easysystems.bans.use` |
-| `/ban <player>` | Öffnet das Ban-Menü für den Spieler (Bannen oder Entbannen) | `easysystems.bans.use` |
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/ban` (aliases `/tban`, `/tempban`) | Opens the list of banned players | `easysystems.bans.use` |
+| `/ban <player>` | Opens the ban menu for the player (ban or unban) | `easysystems.bans.use` |
 
-## Berechtigungen
+## Permissions
 
-| Permission | Standard | Beschreibung |
-|------------|----------|--------------|
-| `easysystems.bans.*` | op | Alle EasyBans-Funktionen |
-| `easysystems.bans.use` | op | Menü öffnen und Spieler bannen |
-| `easysystems.bans.unban` | op | Zeigt im Ban-Menü den Button zum Entbannen |
-| `easysystems.bans.info` | op | Zeigt Ban-Details (Status, Grund, Aussteller, Ablaufzeit) in Liste und Ban-Menü |
+| Permission | Default | Description |
+|------------|---------|-------------|
+| `easysystems.bans.*` | op | All EasyBans functions |
+| `easysystems.bans.use` | op | Open the menu and ban players |
+| `easysystems.bans.unban` | op | Shows the unban button in the ban menu |
+| `easysystems.bans.info` | op | Shows ban details (status, reason, issuer, expiry time) in the list and the ban menu |
 
-`unban` und `info` wirken nur zusammen mit `easysystems.bans.use`, da `/ban` sonst nicht ausgeführt werden kann.
+`unban` and `info` only work together with `easysystems.bans.use`, since `/ban` cannot be executed otherwise.
 
-## Konfiguration
+## Configuration
 
 `plugins/EasyBans/config.yml`:
 
@@ -43,30 +43,30 @@ Spieler dauerhaft oder temporär bannen, entbannen und gebannte Spieler verwalte
 prefix: '<gold>EasyBans</gold> <dark_gray>┃</dark_gray> '
 ```
 
-| Key | Beschreibung |
-|-----|--------------|
-| `prefix` | Präfix vor jeder Chat-Nachricht des Plugins, Format: [MiniMessage](https://docs.advntr.dev/minimessage/format.html). Fehlt der Key, gilt der Standardwert. |
+| Key | Description |
+|-----|-------------|
+| `prefix` | Prefix before every chat message of the plugin, format: [MiniMessage](https://docs.advntr.dev/minimessage/format.html). If the key is missing, the default value applies. |
 
 ## Installation
 
-1. `EasyBans.jar` in den Ordner `plugins/` legen.
-2. Server neu starten.
-3. Bei Bedarf `plugins/EasyBans/config.yml` anpassen.
+1. Put `EasyBans.jar` into the `plugins/` folder.
+2. Restart the server.
+3. If needed, adjust `plugins/EasyBans/config.yml`.
 
-Keine weiteren Plugins nötig.
+No other plugins required.
 
-> Hinweis: Alte `easyban.*`-Permissions heißen jetzt `easysystems.bans.*` und müssen in der Rechteverwaltung angepasst werden.
+> Note: Old `easyban.*` permissions are now called `easysystems.bans.*` and must be updated in your permission management.
 
 ## Build
 
-Voraussetzung: JDK 25 und Maven.
+Requirements: JDK 25 and Maven.
 
 ```bash
 JAVA_HOME=<JDK 25> mvn clean package
 ```
 
-Das Ergebnis liegt in `target/EasyBans.jar`.
+The result is in `target/EasyBans.jar`.
 
 ---
 
-Teil von **EasySystems** (Ivcx). Weitere Plugins: EasyDeathCount, EasyHelp, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks, EasyVanish.
+Part of **EasySystems** (Ivcx). Other plugins: EasyDeathCount, EasyHelp, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks, EasyVanish.
